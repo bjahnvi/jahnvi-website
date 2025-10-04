@@ -1,0 +1,37 @@
+---
+import "../styles/global.css";
+const year = new Date().getFullYear()
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/favicon.svg" />
+		<title>Jahnvi Bijlani — Corporate Lawyer</title>
+	</head>
+	<body class="antialiased text-gray-800 bg-[#F5F5F0]">
+		<div class="min-h-screen flex flex-col">
+			<header class="border-b border-[#E6D8C3] bg-white/60">
+				<div class="mx-auto max-w-3xl px-6 py-6">
+					<a href="/" class="text-2xl font-semibold text-[#5D866C]">Jahnvi Bijlani</a>
+					<nav class="float-right">
+						<a href="/blog" class="ml-6 text-sm text-gray-700">Blog</a>
+						<a href="/" class="ml-6 text-sm text-gray-700">Home</a>
+					</nav>
+				</div>
+			</header>
+
+			<main class="flex-1 mx-auto max-w-3xl px-6 py-10">
+				<slot />
+			</main>
+
+					<footer class="border-t border-[#E6D8C3] bg-white/60">
+						<div class="mx-auto max-w-3xl px-6 py-6 text-sm text-gray-600">
+							© {year} Jahnvi Bijlani — Corporate Lawyer. Contact: <a class="text-[#5D866C]" href="mailto:jahnvibijlani123@gmail.com">jahnvibijlani123@gmail.com</a>
+						</div>
+					</footer>
+		</div>
+	</body>
+</html>

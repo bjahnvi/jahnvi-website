@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { findBySlug, getPosts } from '../../lib/posts'
+
+export async function getStaticPaths() {
+  const posts = getPosts()
+  return posts.map(p => ({ params: { slug: p.frontmatter.slug } }))
+}
+
+const { slug } = Astro.params
+const post = findBySlug(slug)
+if (!post) {
+  throw new Error(`Article not found: ${slug}`)
+}
+const frontmatter = post.frontmatter
+const Content = post.Content
+---
+
+<Layout>
+  <article>
+    <h1 class="text-2xl font-bold text-[#5D866C]">{frontmatter.title}</h1>
+    <p class="text-sm text-gray-600 mt-1">{frontmatter.date} — {frontmatter.description}</p>
+    <div class="prose mt-6">
+      <Content />
+    </div>
+  </article>
+</Layout>
